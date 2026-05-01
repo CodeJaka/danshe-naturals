@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Danshe Naturals | Clean Beauty, Natural Glow</title>
+  <meta name="description" content="Premium skincare, cosmetics, haircare and fragrance. Natural ingredients, visible results."/>
+  <link rel="stylesheet" href="style.css"/>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+</head>
+<body>
+
+<!-- ═══ ANNOUNCEMENT BAR ═══ -->
+<div class="ann-bar">
+  <div class="ann-track">
+    <span>✦ Free delivery on orders over KES 3,000</span>
+    <span>✦ Pay via M-Pesa &amp; Airtel Money</span>
+    <span>✦ 100% Natural Ingredients</span>
+    <span>✦ Free delivery on orders over KES 3,000</span>
+    <span>✦ Pay via M-Pesa &amp; Airtel Money</span>
+    <span>✦ 100% Natural Ingredients</span>
+  </div>
+</div>
+
+<!-- ═══ NAV ═══ -->
+<nav id="navbar">
+  <div class="nav-inner">
+    <button class="hamburger" id="hamburger" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+    <div class="nav-logo" data-page="home">
+      <span class="logo-serif">Danshe</span>
+      <span class="logo-sans">NATURALS</span>
+    </div>
+    <ul class="nav-links" id="navLinks">
+      <li><a class="nav-link active" data-page="home">Home</a></li>
+      <li class="nav-dropdown">
+        <a class="nav-link" data-page="shop">Shop <span class="arr">▾</span></a>
+        <div class="dropdown-menu">
+          <a data-page="shop" data-cat="all">All Products</a>
+          <a data-page="shop" data-cat="Skincare">Skincare</a>
+          <a data-page="shop" data-cat="Cosmetics">Cosmetics</a>
+          <a data-page="shop" data-cat="Haircare">Haircare</a>
+          <a data-page="shop" data-cat="Fragrance">Fragrance</a>
+          <a data-page="shop" data-cat="Unisex">Unisex</a>
+          <a data-page="shop" data-cat="Wellness">Wellness</a>
+        </div>
+      </li>
+      <li><a class="nav-link" data-page="offers">Offers</a></li>
+      <li><a class="nav-link" data-page="about">About</a></li>
+      <li><a class="nav-link" data-page="contact">Contact</a></li>
+    </ul>
+    <div class="nav-icons">
+      <button class="nav-icon-btn" id="searchToggle" title="Search">
+        <svg width="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+      </button>
+      <button class="nav-icon-btn cart-btn" id="cartBtn" title="Cart">
+        <svg width="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+        <span class="cart-badge" id="cartBadge">0</span>
+      </button>
+    </div>
+  </div>
+  <!-- Search bar -->
+  <div class="search-bar" id="searchBar">
+    <div class="sb-inner">
+      <svg width="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+      <input type="text" id="searchInput" placeholder="Search products…"/>
+      <button id="searchClose">✕</button>
+    </div>
+    <div class="search-results" id="searchResults"></div>
+  </div>
+</nav>
+
+<!-- ═══ CART DRAWER ═══ -->
+<div class="cart-overlay" id="cartOverlay"></div>
+<div class="cart-drawer" id="cartDrawer">
+  <div class="cd-header">
+    <h3>Your Bag <span id="cdCount">(0)</span></h3>
+    <button id="cartClose">✕</button>
+  </div>
+  <div class="cd-items" id="cdItems">
+    <div class="cd-empty" id="cdEmpty">
+      <div class="cde-icon">🛍️</div>
+      <p>Your bag is empty</p>
+      <button class="btn-dark sm" data-page="shop">Shop Now</button>
+    </div>
+  </div>
+  <div class="cd-footer" id="cdFooter" style="display:none">
+    <div class="cdf-subtotal"><span>Subtotal</span><strong id="cdSubtotal">KES 0</strong></div>
+    <button class="btn-dark full" id="checkoutBtn">Checkout</button>
+    <p class="cdf-note">Pay via M-Pesa or Airtel Money at checkout</p>
+  </div>
+</div>
+
+<!-- ═══ CHECKOUT MODAL ═══ -->
+<div class="modal-overlay" id="modalOverlay"></div>
+<div class="checkout-modal" id="checkoutModal">
+  <button class="cm-close" id="cmClose">✕</button>
+  <div class="cm-inner" id="cmInner">
+    <div class="cm-form-view" id="cmFormView">
+      <h2>Complete Your Order</h2>
+      <p>Fill in your details and choose your payment method.</p>
+      <form id="orderForm">
+        <div class="of-row two">
+          <div class="of-g"><label>First Name *</label><input name="fname" placeholder="Jane" required/></div>
+          <div class="of-g"><label>Last Name *</label><input name="lname" placeholder="Doe" required/></div>
+        </div>
+        <div class="of-row">
+          <div class="of-g"><label>Phone Number *</label><input name="phone" type="tel" placeholder="+254 7XX XXX XXX" required/></div>
+        </div>
+        <div class="of-row">
+          <div class="of-g"><label>Delivery Address *</label><input name="address" placeholder="Estate, Street, City" required/></div>
+        </div>
+        <div class="of-row">
+          <div class="of-g"><label>Email (for receipt)</label><input name="email" type="email" placeholder="jane@email.com"/></div>
+        </div>
+        <div class="of-row">
+          <div class="of-g"><label>Order Notes</label><textarea name="notes" rows="2" placeholder="Any special instructions…"></textarea></div>
+        </div>
+        <div class="pay-methods">
+          <div class="pay-title">Payment Method</div>
+          <div class="pay-options">
+            <label class="pay-opt selected" id="mpesaOpt">
+              <input type="radio" name="payment" value="mpesa" checked/>
+              <span class="pay-logo mpesa-logo">M</span>
+              <div><strong>M-Pesa</strong><span>Safaricom</span></div>
+            </label>
+            <label class="pay-opt" id="airtelOpt">
+              <input type="radio" name="payment" value="airtel"/>
+              <span class="pay-logo airtel-logo">A</span>
+              <div><strong>Airtel Money</strong><span>Airtel Kenya</span></div>
+            </label>
+          </div>
+        </div>
+        <div class="of-total">
+          <span>Order Total</span>
+          <strong id="modalTotal">KES 0</strong>
+        </div>
+        <button type="submit" class="btn-dark full" id="placeOrderBtn">Place Order</button>
+      </form>
+    </div>
+    <div class="cm-success-view" id="cmSuccessView" style="display:none">
+      <div class="success-icon">✓</div>
+      <h2>Order Placed!</h2>
+      <p id="successMsg"></p>
+      <div class="pay-instructions" id="payInstructions"></div>
+      <button class="btn-dark" id="continueShopping" data-page="shop">Continue Shopping</button>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ MAIN APP ═══ -->
+<main id="app">
+
+<!-- ══════ HOME ══════ -->
+<section class="page active" id="page-home">
+
+  <!-- Hero Carousel -->
+  <div class="hero-carousel" id="heroCarousel">
+    <div class="hc-slides">
+      <div class="hc-slide active">
+        <div class="hc-img" style="background:url('https://images.unsplash.com/photo-1596462502278-27bfdc403348?w=1600&q=80&auto=format&fit=crop') center/cover"></div>
+        <div class="hc-overlay"></div>
+        <div class="hc-content">
+          <div class="hc-label">New Arrivals · Skincare</div>
+          <h1 class="hc-title">Your Skin,<br/><em>Naturally</em><br/>Radiant</h1>
+          <p>Premium skincare powered by nature's finest ingredients.</p>
+          <div class="hc-btns">
+            <button class="btn-light" data-page="shop" data-cat="Skincare">Shop Skincare</button>
+            <button class="btn-outline-light" data-page="shop" data-cat="all">View All</button>
+          </div>
+        </div>
+      </div>
+      <div class="hc-slide">
+        <div class="hc-img" style="background:url('https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?w=1600&q=80&auto=format&fit=crop') center/cover"></div>
+        <div class="hc-overlay"></div>
+        <div class="hc-content">
+          <div class="hc-label">Beauty Essentials · Cosmetics</div>
+          <h1 class="hc-title">Colour That<br/><em>Celebrates</em><br/>You</h1>
+          <p>Cosmetics crafted for every skin tone, every mood.</p>
+          <div class="hc-btns">
+            <button class="btn-light" data-page="shop" data-cat="Cosmetics">Shop Cosmetics</button>
+            <button class="btn-outline-light" data-page="offers">See Offers</button>
+          </div>
+        </div>
+      </div>
+      <div class="hc-slide">
+        <div class="hc-img" style="background:url('https://images.unsplash.com/photo-1545289414-1316d3245eb1?w=1600&q=80&auto=format&fit=crop') center/cover"></div>
+        <div class="hc-overlay"></div>
+        <div class="hc-content">
+          <div class="hc-label">Luxury Scents · Fragrance</div>
+          <h1 class="hc-title">Scents That<br/><em>Tell Your</em><br/>Story</h1>
+          <p>Oud, santal and shimmer — wear your signature.</p>
+          <div class="hc-btns">
+            <button class="btn-light" data-page="shop" data-cat="Fragrance">Shop Fragrance</button>
+            <button class="btn-outline-light" data-page="shop" data-cat="Haircare">Haircare</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="hc-controls">
+      <button class="hc-btn" id="hcPrev">&#8592;</button>
+      <div class="hc-dots" id="hcDots"></div>
+      <button class="hc-btn" id="hcNext">&#8594;</button>
+    </div>
+    <div class="hc-counter"><span id="hcCurr">01</span><span class="hcc-div">/</span><span id="hcTotal">03</span></div>
+  </div>
+
+  <!-- Category Pills -->
+  <div class="cats-strip">
+    <div class="cats-inner">
+      <button class="cat-pill" data-page="shop" data-cat="Skincare">
+        <div class="cp-img" style="background:url('https://images.unsplash.com/photo-1556228578-0d85b1a4d571?w=300&q=80&auto=format&fit=crop') center/cover"></div>
+        <span>Skincare</span>
+      </button>
+      <button class="cat-pill" data-page="shop" data-cat="Cosmetics">
+        <div class="cp-img" style="background:url('https://images.unsplash.com/photo-1512496015851-a90fb38ba796?w=300&q=80&auto=format&fit=crop') center/cover"></div>
+        <span>Cosmetics</span>
+      </button>
+      <button class="cat-pill" data-page="shop" data-cat="Haircare">
+        <div class="cp-img" style="background:url('https://images.unsplash.com/photo-1527799820374-dcf8d9d4a388?w=300&q=80&auto=format&fit=crop') center/cover"></div>
+        <span>Haircare</span>
+      </button>
+      <button class="cat-pill" data-page="shop" data-cat="Fragrance">
+        <div class="cp-img" style="background:url('https://images.unsplash.com/photo-1541643600914-78b084683702?w=300&q=80&auto=format&fit=crop') center/cover"></div>
+        <span>Fragrance</span>
+      </button>
+      <button class="cat-pill" data-page="shop" data-cat="Unisex">
+        <div class="cp-img" style="background:url('https://images.unsplash.com/photo-1598440947619-2c35fc9aa908?w=300&q=80&auto=format&fit=crop') center/cover"></div>
+        <span>Unisex</span>
+      </button>
+      <button class="cat-pill" data-page="shop" data-cat="Wellness">
+        <div class="cp-img" style="background:url('https://images.unsplash.com/photo-1607006344380-b6775a0824a7?w=300&q=80&auto=format&fit=crop') center/cover"></div>
+        <span>Wellness</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Best Sellers -->
+  <div class="section-wrap">
+    <div class="sec-head">
+      <div>
+        <div class="sec-tag">TRENDING NOW</div>
+        <h2 class="sec-h2">Best <em>Sellers</em></h2>
+      </div>
+      <button class="btn-outline-dark sm" data-page="shop" data-cat="all">View All →</button>
+    </div>
+    <div class="products-grid" id="bestSellersGrid"></div>
+  </div>
+
+  <!-- Offer Banner -->
+  <div class="offer-banner">
+    <div class="ob-inner">
+      <div class="ob-text">
+        <div class="sec-tag light">LIMITED TIME OFFER</div>
+        <h2>Up to <em>30% Off</em><br/>Skincare Essentials</h2>
+        <p>This week only — stock up on your favourites before they sell out.</p>
+        <button class="btn-light" data-page="offers">Shop the Sale</button>
+      </div>
+      <div class="ob-imgs">
+        <div class="ob-img1" style="background:url('https://images.unsplash.com/photo-1556228578-0d85b1a4d571?w=600&q=80&auto=format&fit=crop') center/cover"></div>
+        <div class="ob-img2" style="background:url('https://images.unsplash.com/photo-1571781926291-c477ebfd024b?w=400&q=80&auto=format&fit=crop') center/cover"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- New Arrivals -->
+  <div class="section-wrap">
+    <div class="sec-head">
+      <div>
+        <div class="sec-tag">JUST LANDED</div>
+        <h2 class="sec-h2">New <em>Arrivals</em></h2>
+      </div>
+      <button class="btn-outline-dark sm" data-page="shop" data-cat="all">View All →</button>
+    </div>
+    <div class="products-grid" id="newArrivalsGrid"></div>
+  </div>
+
+  <!-- Payment Banner -->
+  <div class="pay-banner">
+    <div class="section-wrap">
+      <div class="pb-grid">
+        <div class="pb-item">
+          <span class="pb-icon">📦</span>
+          <div><strong>Free Delivery</strong><span>On orders over KES 3,000</span></div>
+        </div>
+        <div class="pb-item">
+          <span class="pb-icon">M</span>
+          <div><strong>M-Pesa Accepted</strong><span>Lipa Na M-Pesa — instant</span></div>
+        </div>
+        <div class="pb-item">
+          <span class="pb-icon">A</span>
+          <div><strong>Airtel Money</strong><span>Pay with Airtel Money</span></div>
+        </div>
+        <div class="pb-item">
+          <span class="pb-icon">🌿</span>
+          <div><strong>100% Natural</strong><span>Clean, cruelty-free ingredients</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Featured Skincare editorial -->
+  <div class="editorial-section">
+    <div class="es-img" style="background:url('https://images.unsplash.com/photo-1614164487355-f5bf6b0ee6e2?w=800&q=80&auto=format&fit=crop') center/cover"></div>
+    <div class="es-content">
+      <div class="sec-tag">THE DANSHE RITUAL</div>
+      <h2 class="sec-h2">Build Your<br/><em>Glow Routine</em></h2>
+      <p>Cleanse, treat, protect — the three pillars of radiant skin. Our curated routines take the guesswork out of skincare.</p>
+      <div class="es-steps">
+        <div class="es-step"><span class="ss-num">01</span><div><strong>Cleanse</strong><span>Remove impurities gently</span></div></div>
+        <div class="es-step"><span class="ss-num">02</span><div><strong>Treat</strong><span>Serums, oils &amp; actives</span></div></div>
+        <div class="es-step"><span class="ss-num">03</span><div><strong>Protect</strong><span>SPF every single day</span></div></div>
+      </div>
+      <button class="btn-dark" data-page="shop" data-cat="Skincare">Build My Routine</button>
+    </div>
+  </div>
+
+  <!-- Fragrance Feature -->
+  <div class="frag-feature">
+    <div class="section-wrap">
+      <div class="sec-head">
+        <div>
+          <div class="sec-tag">SIGNATURE SCENTS</div>
+          <h2 class="sec-h2">Wear Your <em>Story</em></h2>
+        </div>
+      </div>
+      <div class="frag-grid" id="fragGrid"></div>
+    </div>
+  </div>
+
+</section>
+
+<!-- ══════ SHOP ══════ -->
+<section class="page" id="page-shop">
+  <div class="shop-header">
+    <div class="sh-inner">
+      <div>
+        <h1 class="sh-title" id="shopTitle">All Products</h1>
+        <span class="sh-count" id="shopCount">37 products</span>
+      </div>
+      <div class="sh-controls">
+        <div class="sh-filters" id="shopFilters">
+          <button class="sf-btn active" data-cat="all">All</button>
+          <button class="sf-btn" data-cat="Skincare">Skincare</button>
+          <button class="sf-btn" data-cat="Cosmetics">Cosmetics</button>
+          <button class="sf-btn" data-cat="Haircare">Haircare</button>
+          <button class="sf-btn" data-cat="Fragrance">Fragrance</button>
+          <button class="sf-btn" data-cat="Unisex">Unisex</button>
+          <button class="sf-btn" data-cat="Wellness">Wellness</button>
+        </div>
+        <div class="sh-sort">
+          <select id="sortSelect">
+            <option value="default">Sort: Featured</option>
+            <option value="price-asc">Price: Low to High</option>
+            <option value="price-desc">Price: High to Low</option>
+            <option value="name-asc">Name: A–Z</option>
+          </select>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="section-wrap">
+    <div class="products-grid lg" id="shopGrid"></div>
+  </div>
+</section>
+
+<!-- ══════ OFFERS ══════ -->
+<section class="page" id="page-offers">
+  <div class="offers-hero">
+    <div class="oh-overlay"></div>
+    <div class="oh-content">
+      <div class="sec-tag light">THIS WEEK ONLY</div>
+      <h1>The Danshe <em>Sale</em></h1>
+      <p>Handpicked deals on your favourite products. Limited stock.</p>
+    </div>
+  </div>
+  <div class="section-wrap">
+    <div class="offers-grid" id="offersGrid"></div>
+  </div>
+</section>
+
+<!-- ══════ ABOUT ══════ -->
+<section class="page" id="page-about">
+  <div class="about-hero">
+    <div class="ah-img" style="background:url('https://images.unsplash.com/photo-1600857544200-b2f666a9a2ec?w=1600&q=80&auto=format&fit=crop') center/cover"></div>
+    <div class="ah-overlay"></div>
+    <div class="ah-content">
+      <div class="sec-tag light">OUR STORY</div>
+      <h1>Danshe <em>Naturals</em></h1>
+    </div>
+  </div>
+  <div class="section-wrap">
+    <div class="about-grid">
+      <div class="about-text">
+        <div class="sec-tag">WHO WE ARE</div>
+        <h2 class="sec-h2">Beauty Born<br/>from <em>Nature</em></h2>
+        <p>Danshe Naturals was founded on a simple belief: that the best beauty products are the ones that work with your skin, not against it. We source the finest natural ingredients and craft formulations that deliver real, visible results — without compromise.</p>
+        <p>From our bestselling Rosewater Toner to the luxurious Oud Luxury Perfume, every product in our range is a celebration of nature's potency and your own unique beauty.</p>
+        <div class="about-vals">
+          <div class="av-item"><div class="av-icon">🌿</div><div><strong>Natural Ingredients</strong><span>Responsibly sourced, ethically made</span></div></div>
+          <div class="av-item"><div class="av-icon">🐰</div><div><strong>Cruelty Free</strong><span>Never tested on animals</span></div></div>
+          <div class="av-item"><div class="av-icon">🧪</div><div><strong>Dermatologist Tested</strong><span>Safe for all skin types</span></div></div>
+          <div class="av-item"><div class="av-icon">♻️</div><div><strong>Eco Packaging</strong><span>Minimal, recyclable packaging</span></div></div>
+        </div>
+      </div>
+      <div class="about-imgs">
+        <div class="ai-main" style="background:url('https://images.unsplash.com/photo-1556228453-efd6c1ff04f6?w=700&q=80&auto=format&fit=crop') center/cover"></div>
+        <div class="ai-sm" style="background:url('https://images.unsplash.com/photo-1598440947619-2c35fc9aa908?w=400&q=80&auto=format&fit=crop') center/cover"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════ CONTACT ══════ -->
+<section class="page" id="page-contact">
+  <div class="section-wrap">
+    <div class="contact-grid">
+      <div class="contact-info">
+        <div class="sec-tag">GET IN TOUCH</div>
+        <h2 class="sec-h2">We'd Love to<br/><em>Hear From You</em></h2>
+        <p>Questions about an order, a product recommendation or wholesale enquiries — we're here.</p>
+        <div class="ci-list">
+          <div class="ci-item">
+            <span>📞</span>
+            <div><strong>WhatsApp / Call</strong><a href="https://wa.me/254700000000">+254 700 000 000</a></div>
+          </div>
+          <div class="ci-item">
+            <span>✉️</span>
+            <div><strong>Email</strong><a href="mailto:hello@danshenaturals.co.ke">hello@danshenaturals.co.ke</a></div>
+          </div>
+          <div class="ci-item">
+            <span>📍</span>
+            <div><strong>Location</strong><span>Nairobi, Kenya</span></div>
+          </div>
+        </div>
+        <div class="pay-info-box">
+          <h4>Payment Methods</h4>
+          <div class="pib-row">
+            <div class="pib-method">
+              <div class="pib-logo mpesa">M</div>
+              <div><strong>M-Pesa</strong><span>Lipa Na M-Pesa</span></div>
+            </div>
+            <div class="pib-method">
+              <div class="pib-logo airtel">A</div>
+              <div><strong>Airtel Money</strong><span>Airtel Kenya</span></div>
+            </div>
+          </div>
+          <p>Payment details are provided at checkout. Orders are processed after payment confirmation.</p>
+        </div>
+      </div>
+      <div class="contact-form-wrap">
+        <form id="contactForm">
+          <h3>Send a Message</h3>
+          <div class="cf-row two">
+            <div class="cf-g"><label>Name *</label><input name="name" placeholder="Your name" required/></div>
+            <div class="cf-g"><label>Email</label><input name="email" type="email" placeholder="your@email.com"/></div>
+          </div>
+          <div class="cf-row">
+            <div class="cf-g"><label>Subject</label>
+              <select name="subject">
+                <option>Order Enquiry</option>
+                <option>Product Question</option>
+                <option>Wholesale / Reseller</option>
+                <option>Other</option>
+              </select>
+            </div>
+          </div>
+          <div class="cf-row">
+            <div class="cf-g"><label>Message *</label><textarea name="message" rows="5" placeholder="How can we help?" required></textarea></div>
+          </div>
+          <button type="submit" class="btn-dark full" id="cfBtn">
+            <span id="cfTxt">Send Message</span>
+            <span id="cfLoad" style="display:none">Sending…</span>
+          </button>
+          <div id="cfOk" class="cf-ok" style="display:none">✅ Message sent! We'll reply within 24 hours.</div>
+          <div id="cfErr" class="cf-err" style="display:none">❌ Something went wrong. Please WhatsApp us directly.</div>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- ═══ FOOTER ═══ -->
+<footer id="footer">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <div class="fb-logo">
+        <span class="logo-serif">Danshe</span>
+        <span class="logo-sans">NATURALS</span>
+      </div>
+      <p>Premium natural beauty products — skincare, cosmetics, haircare and fragrance crafted with clean, effective ingredients.</p>
+      <div class="footer-social">
+        <a href="#" class="fso" title="Instagram">◈</a>
+        <a href="#" class="fso" title="Facebook">f</a>
+        <a href="#" class="fso" title="TikTok">♪</a>
+        <a href="https://wa.me/254700000000" target="_blank" class="fso wa" title="WhatsApp">
+          <svg viewBox="0 0 24 24" fill="currentColor" width="14"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        </a>
+      </div>
+    </div>
+    <div class="footer-nav">
+      <h5>Shop</h5>
+      <ul>
+        <li><a data-page="shop" data-cat="all">All Products</a></li>
+        <li><a data-page="shop" data-cat="Skincare">Skincare</a></li>
+        <li><a data-page="shop" data-cat="Cosmetics">Cosmetics</a></li>
+        <li><a data-page="shop" data-cat="Haircare">Haircare</a></li>
+        <li><a data-page="shop" data-cat="Fragrance">Fragrance</a></li>
+        <li><a data-page="offers">Offers &amp; Deals</a></li>
+      </ul>
+    </div>
+    <div class="footer-nav">
+      <h5>Help</h5>
+      <ul>
+        <li><a data-page="contact">Contact Us</a></li>
+        <li><a data-page="about">About Us</a></li>
+        <li><a href="#">Delivery Info</a></li>
+        <li><a href="#">Returns Policy</a></li>
+        <li><a href="#">FAQs</a></li>
+      </ul>
+    </div>
+    <div class="footer-pay">
+      <h5>Payment</h5>
+      <div class="fp-methods">
+        <div class="fp-m mpesa"><span>M</span><div><strong>M-Pesa</strong><small>Safaricom</small></div></div>
+        <div class="fp-m airtel"><span>A</span><div><strong>Airtel Money</strong><small>Airtel Kenya</small></div></div>
+      </div>
+      <p>Free delivery on orders over KES 3,000 within Nairobi.</p>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 Danshe Naturals. All rights reserved.</span>
+    <span>Natural Beauty · Nairobi, Kenya</span>
+  </div>
+</footer>
+
+<!-- Product Quick-View Modal -->
+<div class="qv-overlay" id="qvOverlay"></div>
+<div class="quick-view" id="quickView">
+  <button class="qv-close" id="qvClose">✕</button>
+  <div class="qv-inner" id="qvInner"></div>
+</div>
+
+<!-- WA Float -->
+<a class="wa-float" href="https://wa.me/254722507945?text=Hello%20Danshe%20Naturals!" target="_blank" title="Chat on WhatsApp">
+  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+</a>
+
+<script src="script.js"></script>
+</body>
+</html>
